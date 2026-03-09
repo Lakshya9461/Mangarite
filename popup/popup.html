@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga Overlay Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-row">
+        <span class="logo-icon">漫</span>
+        <h1 class="logo-text">Mangarite</h1>
+      </div>
+      <p class="tagline">Overlay Translator</p>
+    </header>
+
+    <!-- Translate Toggle -->
+    <section class="toggle-section">
+      <label class="toggle-label" for="translate-toggle">
+        <span class="label-text">Translate Page</span>
+        <div class="toggle-track" id="toggle-track">
+          <input type="checkbox" id="translate-toggle" class="toggle-input" aria-label="Toggle page translation">
+          <span class="toggle-thumb"></span>
+        </div>
+      </label>
+    </section>
+
+    <!-- Visibility Toggle (only shown when active) -->
+    <section class="toggle-section toggle-secondary" id="visibility-section" style="display: none;">
+      <label class="toggle-label" for="visibility-toggle">
+        <span class="label-text">Show Overlays</span>
+        <div class="toggle-track" id="visibility-track">
+          <input type="checkbox" id="visibility-toggle" class="toggle-input" checked
+            aria-label="Toggle overlay visibility">
+          <span class="toggle-thumb"></span>
+        </div>
+      </label>
+    </section>
+
+    <!-- Status -->
+    <div class="status-bar" id="status-bar">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">Inactive</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span>v1.2.0</span>
+      <button id="btnOptions" class="icon-btn" title="Settings" aria-label="Settings"
+        style="background:none;border:none;cursor:pointer;font-size:16px;">⚙️</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

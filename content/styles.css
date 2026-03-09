@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Mangarite — Content Overlay Styles
+   Injected into the active tab alongside content.js / overlay.js
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Canvas Overlay ─────────────────────────────────────────────── */
+
+.mangarite-canvas-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2147483645;
+  image-rendering: auto;
+
+  /* Fade-in on creation */
+  opacity: 0;
+  animation: mangariteFadeIn 0.35s ease-out forwards;
+
+  /* Smooth visibility toggle */
+  transition: opacity 0.25s ease;
+}
+
+/* Hidden state (toggled via show/hide) */
+.mangarite-canvas-overlay.mangarite-hidden {
+  opacity: 0 !important;
+  animation: none;
+  transition: opacity 0.25s ease;
+}
+
+@keyframes mangariteFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Global Loading Spinner ─────────────────────────────────────── */
+
+.mangarite-global-spinner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 36px;
+  height: 36px;
+  border: 4px solid rgba(168, 85, 247, 0.2);
+  border-top-color: #a855f7;
+  border-radius: 50%;
+  animation: mangariteGlobalSpin 0.8s linear infinite;
+  pointer-events: none;
+  z-index: 2147483647;
+  /* sit on top of everything */
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: none;
+}
+
+@keyframes mangariteGlobalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ── Debug Mode ─────────────────────────────────────────────────── */
+
+body.mangarite-debug .mangarite-canvas-overlay {
+  outline: 2px dashed rgba(168, 85, 247, 0.5);
+  outline-offset: 2px;
+}

@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Mangarite — Popup Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Reset & Base ───────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 300px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0e0e12;
+    color: #e8e8ec;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Container ──────────────────────────────────────────────────── */
+
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+
+.popup-header {
+    text-align: center;
+}
+
+.logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 28px;
+    line-height: 1;
+    background: linear-gradient(135deg, #f472b6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #f472b6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tagline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6b6b80;
+    margin-top: 4px;
+}
+
+/* ── Separator (via gap — no visible line needed) ────────────────── */
+
+/* ── Toggle Section ─────────────────────────────────────────────── */
+
+.toggle-section {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+/* Secondary toggle (visibility) — subtler */
+.toggle-secondary {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.04);
+    animation: popupSlideIn 0.2s ease-out;
+}
+
+.toggle-secondary .label-text {
+    font-size: 13px;
+    color: #9a9aaa;
+}
+
+@keyframes popupSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.label-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #d0d0da;
+}
+
+/* ── Toggle Track & Thumb ───────────────────────────────────────── */
+
+.toggle-track {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background: #2a2a35;
+    transition: background 0.25s ease;
+}
+
+.toggle-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 1;
+    margin: 0;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #6b6b80;
+    transition: transform 0.25s ease, background 0.25s ease;
+    pointer-events: none;
+}
+
+/* Active state */
+.toggle-track.active {
+    background: linear-gradient(135deg, #a855f7, #f472b6);
+}
+
+.toggle-track.active .toggle-thumb {
+    transform: translateX(20px);
+    background: #fff;
+}
+
+/* ── Status Bar ─────────────────────────────────────────────────── */
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3f3f4a;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-dot.active {
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+.status-text {
+    font-size: 12px;
+    color: #6b6b80;
+    letter-spacing: 0.02em;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+
+.popup-footer {
+    text-align: center;
+    font-size: 10px;
+    color: #3f3f4a;
+    letter-spacing: 0.05em;
+}
